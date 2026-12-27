@@ -1,0 +1,27 @@
+{
+  "name": "krikbuzz-live",
+  "version": "3.6.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env supervisor.js",
+    "test": "node --test test/*.test.js",
+    "load": "node test/load.js",
+    "cluster": "node --env-file-if-exists=.env test/cluster.js",
+    "edges": "node test/edges.js",
+    "backup": "node --env-file-if-exists=.env backup.js",
+    "provider": "node --env-file-if-exists=.env test/provider.js",
+    "push-keys": "node node_modules/web-push/src/cli.js generate-vapid-keys",
+    "verify-live": "node test/verify-live.js",
+    "mobile": "node test/mobile.cjs",
+    "views": "node test/views.cjs"
+  },
+  "dependencies": {
+    "redis": "^5.12.5",
+    "web-push": "^3.6.7",
+    "ws": "^8.23.4"
+  }
+}
